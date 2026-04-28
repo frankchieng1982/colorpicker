@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Recent Colors</title>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="css/app-buttons.css" />
+        <link rel="stylesheet" href="css/history.css" />
+        <link rel="stylesheet" href="css/fontawesome-all.min.css" />
+        <script defer src="js/icons.js"></script>
+        <script defer src="js/color.class.js"></script>
+        <script defer src="js/history.js"></script>
+        <script defer src="js/util.class.js"></script>
+    </head>
+    <body>
+        <div class="toolbar">
+            <ul id="app_buttons">
+                <li id="close"><i></i></li>
+                <li id="minimize"><i></i></li>
+                <li id="maximize"><i></i></li>
+            </ul>
+            <div id="tools">
+                <button id="clear_button" title="Clear unpinned colors">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+        </div>
+        <section id="main">
+            <section id="colors-list"></section>
+            <div id="empty-state">
+                <p>No recent colors</p>
+                <span>Colors will appear here after picking, generating random colors, or using clipboard.</span>
+            </div>
+        </section>
+    </body>
+</html>

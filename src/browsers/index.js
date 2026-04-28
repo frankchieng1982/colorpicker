@@ -3,6 +3,7 @@
 module.exports = (dirname, storage, util) => ({
     colorpicker: require("./colorpicker")(dirname, storage, util),
     colorsbook: require("./colorsbook")(dirname, storage, util),
+    history: require("./history")(dirname, storage, util),
     picker: require("./picker")(dirname, storage, util),
     preview: require("./preview")(dirname, storage, util),
     settings: require("./settings")(dirname, storage, util),
