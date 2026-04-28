@@ -3,13 +3,53 @@
 const { ipcMain, clipboard, Menu } = require("electron");
 
 module.exports = (storage, browsers, eventEmitter) => {
-  const { colorpicker, settings, picker, colorsbook } = browsers;
+  const { colorpicker, settings, picker, colorsbook, history } = browsers;
   let win;
   let shading;
 
   eventEmitter.on("changeColor", (color) => {
     console.log(color);
     // win.webContents.send("changeColor", color);
+  });
+
+  const parseColorFromClipboard = (text) => {
+    if (!text) return null;
+    text = text.trim();
+    
+    const hexMatch = text.match(/^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/);
+    if (hexMatch) {
+      let hex = hexMatch[1];
+      if (hex.length === 3) {
+        hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+      }
+      return `#${hex.toUpperCase()}`;
+    }
+    
+    const rgbMatch = text.match(/^rgb\s*\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i);
+    if (rgbMatch) {
+      const r = parseInt(rgbMatch[1], 10);
+      const g = parseInt(rgbMatch[2], 10);
+      const b = parseInt(rgbMatch[3], 10);
+      if (r <= 255 && g <= 255 && b <= 255) {
+        const toHex = (n) => n.toString(16).padStart(2, '0').toUpperCase();
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+      }
+    }
+    
+    return null;
+  };
+
+  ipcMain.on("getClipboard", (event) => {
+    const text = clipboard.readText();
+    const color = parseColorFromClipboard(text);
+    if (color) {
+      win.webContents.send("changeColor", color);
+      eventEmitter.emit("colorClipboard", color);
+    }
+  });
+
+  ipcMain.on("colorRandom", (event, color) => {
+    eventEmitter.emit("colorRandom", color);
   });
 
   ipcMain.on("init-colorpicker", (event) => {
@@ -150,4 +190,6 @@ module.exports = (storage, browsers, eventEmitter) => {
   eventEmitter.on("launchColorsbook", (event) => colorsbook.init());
   ipcMain.on("showPreferences", (event) => settings.init());
   eventEmitter.on("showPreferences", (event) => settings.init());
+  ipcMain.on("launchHistory", (event) => history.init());
+  eventEmitter.on("launchHistory", (event) => history.init());
 };

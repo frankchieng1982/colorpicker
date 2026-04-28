@@ -65,6 +65,7 @@ function initTools(tools) {
     top: { title: "Pin to Foreground", icon: "fa-map-pin" },
     picker: { title: "Pick Color", svg: PICKER_ICON },
     tags: { title: "Open Colorsbook", svg: COLORBOOK_ICON },
+    history: { title: "Recent Colors", icon: "fa-history" },
     shade: { title: "Toggle Shading", icon: "fa-tint" },
     random: { title: "Set Random Color", svg: RANDOM_ICON },
     clean: { title: "Focus Mode", svg: CONTRAST_ICON },
@@ -118,11 +119,16 @@ function toggleRandom() {
   const g = Math.floor(Math.random() * 255) + 0;
   const b = Math.floor(Math.random() * 255) + 0;
   cp.setNewRGBColor([r, g, b]);
+  window.api.send("colorRandom", cp.hex);
 }
 
 function toggleClean() {
   let bool = document.querySelector("#clean_button").classList.toggle("active");
   document.querySelector("body").classList.toggle("clean");
+}
+
+function applyColor() {
+  window.api.send("getClipboard");
 }
 
 function initToolsEvent() {
@@ -136,6 +142,10 @@ function initToolsEvent() {
   if (document.querySelector("#tags_button")) {
     document.querySelector("#tags_button").onclick = () =>
       window.api.send("launchColorsbook");
+  }
+  if (document.querySelector("#history_button")) {
+    document.querySelector("#history_button").onclick = () =>
+      window.api.send("launchHistory");
   }
   if (document.querySelector("#shade_button")) {
     document.querySelector("#shade_button").onclick = () => toggleShading();

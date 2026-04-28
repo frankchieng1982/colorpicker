@@ -95,6 +95,7 @@ function initTools(selectedTools) {
     top: { title: "Pin to Foreground", icon: "fa-map-pin" },
     picker: { title: "Pick Color", svg: PICKER_ICON },
     tags: { title: "Open Colorsbook", svg: COLORBOOK_ICON },
+    history: { title: "Recent Colors", icon: "fa-history" },
     shade: { title: "Toggle Shading", icon: "fa-tint" },
     random: { title: "Set Random Color", svg: RANDOM_ICON },
     clean: { title: "Focus Mode", svg: CONTRAST_ICON },
