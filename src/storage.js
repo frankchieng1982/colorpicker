@@ -58,6 +58,12 @@ let fetch = () =>
           data.colorsbook[key] = defaultStorage.colorsbook[key];
         }
       }
+      for (let key in defaultStorage.history) {
+        if (!data.history) { data.history = defaultStorage.history; }
+        if (!data.history.hasOwnProperty(key)) {
+          data.history[key] = defaultStorage.history[key];
+        }
+      }
       storage = data;
       resolve(true);
     });
@@ -199,6 +205,10 @@ defaultStorage = {
   },
   picker: {
     realTime: true,
+  },
+  history: {
+    colors: [],
+    maxCount: 50,
   },
 };
 

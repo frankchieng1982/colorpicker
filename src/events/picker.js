@@ -8,7 +8,7 @@ let ioHook;
 let color;
 let lastUpdateTime;
 
-module.exports = (storage, browsers) => {
+module.exports = (storage, browsers, eventEmitter) => {
 	const { picker, colorpicker } = browsers;
 	const windowDestroyDelay = 100;
 	const pickerUpdateDelay = 25;
@@ -26,6 +26,8 @@ module.exports = (storage, browsers) => {
 			colorpicker.getWindow().webContents.send('changeColor', newColor);
 			colorpicker.getWindow().focus();
 			ipcMain.removeListener('closePicker', closePicker);
+			
+			eventEmitter.emit('colorPicked', newColor);
 
 			// Reset timing for next picker session
 			lastUpdateTime = null;

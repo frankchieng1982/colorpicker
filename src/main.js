@@ -13,7 +13,7 @@ const browsers = require("./browsers")(__dirname, storage, {
   touchbar,
   eventEmitter,
 });
-const { colorpicker, colorsbook, picker, settings } = browsers;
+const { colorpicker, colorsbook, picker, settings, history } = browsers;
 
 require("./events")(storage, browsers, eventEmitter);
 
@@ -87,6 +87,11 @@ let setMenu = () => {
           label: "Show ColorsBook",
           accelerator: "Shift+CmdOrCtrl+B",
           click: () => colorsbook.init(),
+        },
+        {
+          label: "Show Recent Colors",
+          accelerator: "Shift+CmdOrCtrl+H",
+          click: () => history.init(),
         },
         { type: "separator" },
         {
